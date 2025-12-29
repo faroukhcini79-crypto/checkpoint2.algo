@@ -1,0 +1,92 @@
+ALGORITHM sum_distinct_elements
+VAR
+    set1 : ARRAY_OF INTEGER[4] := [3, 1, 7, 9];
+    set2 : ARRAY_OF INTEGER[5] := [2, 4, 1, 9, 3];
+    sum : INTEGER := 0;
+    i, j : INTEGER;
+    found : BOOLEAN;
+BEGIN
+    // Compare set1 elements with set2
+    FOR i FROM 0 TO set1.length - 1 DO
+        found := FALSE;
+        FOR j FROM 0 TO set2.length - 1 DO
+            IF (set1[i] = set2[j]) THEN
+                found := TRUE;
+                BREAK;
+            END_IF
+        END_FOR
+        IF (NOT found) THEN
+            sum := sum + set1[i];
+        END_IF
+    END_FOR
+
+    // Compare set2 elements with set1 (Vice Versa)
+    FOR i FROM 0 TO set2.length - 1 DO
+        found := FALSE;
+        FOR j FROM 0 TO set1.length - 1 DO
+            IF (set2[i] = set1[j]) THEN
+                found := TRUE;
+                BREAK;
+            END_IF
+        END_FOR
+        IF (NOT found) THEN
+            sum := sum + set2[i];
+        END_IF
+    END_FOR
+
+    Write("The sum of distinct elements is: ", sum);
+END
+PROCEDURE dot_product(v1, v2 : ARRAY_OF FLOAT, VAR ps : FLOAT)
+VAR
+    i : INTEGER;
+BEGIN
+    ps := 0;
+    FOR i FROM 0 TO v1.length - 1 DO
+        ps := ps + (v1[i] * v2[i]);
+    END_FOR
+END
+
+ALGORITHM orthogonal_vectors
+VAR
+    v1, v2 : ARRAY_OF FLOAT[N];
+    n, i : INTEGER;
+    prod : FLOAT;
+BEGIN
+    Read(n); // Number of pairs to check
+    FOR i FROM 1 TO n DO
+        Read(v1); Read(v2);
+        dot_product(v1, v2, prod);
+        IF (prod = 0) THEN
+            Write("Vectors are orthogonal");
+        ELSE
+            Write("Vectors are not orthogonal");
+        END_IF
+    END_FOR
+END
+FUNCTION dot_product_func(v1, v2 : ARRAY_OF FLOAT) : FLOAT
+VAR
+    i : INTEGER;
+    ps : FLOAT := 0;
+BEGIN
+    FOR i FROM 0 TO v1.length - 1 DO
+        ps := ps + (v1[i] * v2[i]);
+    END_FOR
+    RETURN ps;
+END
+
+ALGORITHM orthogonal_vectors_function
+VAR
+    v1, v2 : ARRAY_OF FLOAT[N];
+    n, i : INTEGER;
+BEGIN
+    Read(n);
+    FOR i FROM 1 TO n DO
+        Read(v1); Read(v2);
+        // Using the function directly in the condition
+        IF (dot_product_func(v1, v2) = 0) THEN
+            Write("Vectors are orthogonal");
+        ELSE
+            Write("Vectors are not orthogonal");
+        END_IF
+    END_FOR
+END
